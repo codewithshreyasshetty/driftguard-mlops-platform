@@ -1,0 +1,143 @@
+{
+  "champion_held_out": {
+    "auc": 0.7872,
+    "accuracy": 0.732,
+    "precision": 0.704,
+    "recall": 0.5118,
+    "f1": 0.5927,
+    "log_loss": 0.5346,
+    "brier": 0.1785,
+    "ece": 0.0324,
+    "positive_rate": 0.381,
+    "n": 1000
+  },
+  "coefficients": {
+    "tenure_months": -0.6193,
+    "monthly_spend_inr": 0.3875,
+    "support_tickets_90d": 0.617,
+    "login_days_30d": -0.5795,
+    "feature_usage_ratio": -0.48,
+    "payment_failures_90d": 0.4235
+  },
+  "fresh_window_max_psi": 0.0276,
+  "drifted_features": {
+    "feature_usage_ratio": {
+      "psi": 0.9303,
+      "ks": 0.3747,
+      "severity": "drift",
+      "reference_mean": 0.4999,
+      "current_mean": 0.3081
+    },
+    "login_days_30d": {
+      "psi": 0.8726,
+      "ks": 0.379,
+      "severity": "drift",
+      "reference_mean": 15.0031,
+      "current_mean": 9.3061
+    },
+    "monthly_spend_inr": {
+      "psi": 0.541,
+      "ks": 0.3073,
+      "severity": "drift",
+      "reference_mean": 1535.1494,
+      "current_mean": 2208.3855
+    },
+    "payment_failures_90d": {
+      "psi": 4.6432,
+      "ks": 0.502,
+      "severity": "drift",
+      "reference_mean": 0.6377,
+      "current_mean": 1.6523
+    },
+    "support_tickets_90d": {
+      "psi": 3.4033,
+      "ks": 0.468,
+      "severity": "drift",
+      "reference_mean": 2.0633,
+      "current_mean": 4.0747
+    },
+    "tenure_months": {
+      "psi": 0.0049,
+      "ks": 0.016,
+      "severity": "stable",
+      "reference_mean": 24.332,
+      "current_mean": 24.602
+    }
+  },
+  "drifted_prediction_psi": 3.6184,
+  "champion_on_drifted": {
+    "auc": 0.7551,
+    "accuracy": 0.7307,
+    "precision": 0.7331,
+    "recall": 0.9696,
+    "f1": 0.835,
+    "log_loss": 0.5861,
+    "brier": 0.1909,
+    "ece": 0.1302,
+    "positive_rate": 0.7027,
+    "n": 750
+  },
+  "challenger_on_drifted": {
+    "auc": 0.822,
+    "accuracy": 0.792,
+    "precision": 0.8149,
+    "recall": 0.9108,
+    "f1": 0.8602,
+    "log_loss": 0.4548,
+    "brier": 0.1462,
+    "ece": 0.0241,
+    "positive_rate": 0.7027,
+    "n": 750
+  },
+  "gate": {
+    "version": "v2",
+    "promote": true,
+    "reasons": [
+      "passes AUC margin, F1 tolerance and calibration cap"
+    ],
+    "auc_gain": 0.0669,
+    "f1_delta": 0.0252
+  },
+  "shadow_disagreement_rate": 0.176,
+  "predictions_per_second": 48934,
+  "registry": [
+    {
+      "version": "v1",
+      "stage": "archived",
+      "fingerprint": "bde3f74f649b6886",
+      "trained_on": 3000,
+      "metrics": {
+        "auc": 0.7872,
+        "accuracy": 0.732,
+        "precision": 0.704,
+        "recall": 0.5118,
+        "f1": 0.5927,
+        "log_loss": 0.5346,
+        "brier": 0.1785,
+        "ece": 0.0324,
+        "positive_rate": 0.381,
+        "n": 1000
+      },
+      "note": "champion trained on pre-hike world"
+    },
+    {
+      "version": "v2",
+      "stage": "champion",
+      "fingerprint": "ef4c5f1d6bcf2e8d",
+      "trained_on": 2250,
+      "metrics": {
+        "auc": 0.822,
+        "accuracy": 0.792,
+        "precision": 0.8149,
+        "recall": 0.9108,
+        "f1": 0.8602,
+        "log_loss": 0.4548,
+        "brier": 0.1462,
+        "ece": 0.0241,
+        "positive_rate": 0.7027,
+        "n": 750
+      },
+      "note": "challenger trained on drifted world"
+    }
+  ]
+}

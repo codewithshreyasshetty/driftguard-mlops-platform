@@ -1,0 +1,31 @@
+== 1. Champion trained (old world) ==
+train n=3000  held-out n=1000  fingerprint=bde3f74f649b6886
+held-out: AUC=0.7872 F1=0.5927 precision=0.704 recall=0.5118 log-loss=0.5346 ECE=0.0324
+coefficients (standardised): {'tenure_months': -0.6193, 'monthly_spend_inr': 0.3875, 'support_tickets_90d': 0.617, 'login_days_30d': -0.5795, 'feature_usage_ratio': -0.48, 'payment_failures_90d': 0.4235}
+
+== 2. Fresh same-world window ==
+max PSI=0.0276 overall=stable prediction PSI=0.0116
+retrain=False (no drift or performance trigger fired)
+
+== 3. Drifted window (price-hike world) ==
+  feature_usage_ratio      PSI=0.9303 KS=0.3747 drift   mean 0.4999 -> 0.3081
+  login_days_30d           PSI=0.8726 KS=0.3790 drift   mean 15.0031 -> 9.3061
+  monthly_spend_inr        PSI=0.5410 KS=0.3073 drift   mean 1535.1494 -> 2208.3855
+  payment_failures_90d     PSI=4.6432 KS=0.5020 drift   mean 0.6377 -> 1.6523
+  support_tickets_90d      PSI=3.4033 KS=0.4680 drift   mean 2.0633 -> 4.0747
+  tenure_months            PSI=0.0049 KS=0.0160 stable  mean 24.332 -> 24.602
+prediction PSI=3.6184 mean score 0.357 -> 0.8233
+champion on drifted labels: AUC=0.7561 F1=0.8292 ECE=0.1279
+retrain=True
+  - feature drift (PSI>=0.25): feature_usage_ratio, login_days_30d, monthly_spend_inr, payment_failures_90d, support_tickets_90d
+  - prediction drift PSI=3.6184
+  - calibration ECE 0.1279 > 0.1
+
+== 4. Challenger + shadow scoring + promotion gate ==
+shadow compared=500 disagreement rate=0.176
+on held-out drifted window: champion AUC=0.7551 F1=0.835 ECE=0.1302 | challenger AUC=0.822 F1=0.8602 ECE=0.0241
+gate promote=True AUC gain=+0.0669 (passes AUC margin, F1 tolerance and calibration cap)
+now serving: v2 fp=ef4c5f1d6bcf2e8d
+
+== 5. Serving latency ==
+750 predictions in 0.015s (48934/s, p95 0.002 ms)
